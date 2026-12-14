@@ -1,7 +1,7 @@
 package com.mrbysco.portalrelocator.config;
 
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 
@@ -9,9 +9,9 @@ import java.util.List;
 
 public class PortalConfig {
 	public static class Common {
-		public final ModConfigSpec.ConfigValue<List<? extends String>> netherPortalRedirects;
+		public final ForgeConfigSpec.ConfigValue<List<? extends String>> netherPortalRedirects;
 
-		Common(ModConfigSpec.Builder builder) {
+		Common(ForgeConfigSpec.Builder builder) {
 			builder.comment("Portal settings")
 					.push("portal");
 
@@ -21,7 +21,6 @@ public class PortalConfig {
 							List.of(
 									"minecraft:overworld=minecraft:the_nether", "minecraft:the_nether=minecraft:overworld"
 							),
-							String::new,
 							o -> o instanceof String s && s.split("=").length == 2);
 
 			builder.pop();
@@ -39,11 +38,11 @@ public class PortalConfig {
 		return null;
 	}
 
-	public static final ModConfigSpec commonSpec;
+	public static final ForgeConfigSpec commonSpec;
 	public static final Common COMMON;
 
 	static {
-		final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(Common::new);
+		final Pair<Common, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(Common::new);
 		commonSpec = specPair.getRight();
 		COMMON = specPair.getLeft();
 	}

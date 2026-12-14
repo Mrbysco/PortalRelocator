@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[47,)"
 issueTrackerURL="https://github.com/Mrbysco/PortalRelocator/issues"
 license="MIT"
 
@@ -15,15 +15,13 @@ Changes where you end up when going through a Nether Portal
 '''
 [[dependencies.portalrelocator]]
 modId="minecraft"
-type="required"
-versionRange="[1.21,1.22)"
+mandatory=true
+versionRange="[1.20,1.21)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.portalrelocator]]
-modId="neoforge"
-type="required"
-versionRange="[21.1.1,)"
+modId="forge"
+mandatory=true
+versionRange="[47,)"
 ordering="NONE"
 side="BOTH"
-[[mixins]]
-config="portalrelocator.mixins.json"
